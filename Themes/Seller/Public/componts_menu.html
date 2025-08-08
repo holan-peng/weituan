@@ -1,0 +1,37 @@
+<div class="layadmin-tabsbody-item layui-show sub-nav-show">
+	<div class="sub-nav" style="width:125px">
+		<div class="nav-new wb-subnav  layui-this">
+			<div class="subnav-scene" style="font-size: 14px">
+				{$menu['title']}
+			</div>
+			<?php foreach($menu['items'] as $sub_menu){
+	  		?>
+			<?php if( !empty($sub_menu['items']) ){ ?>
+
+			<div class="menu-header active">
+				<div class="menu-icon fa fa-caret-right layui-icon " style="color: #656161;">&#xe625;</div>
+				<div style="font-size: 13px;color: #656161;"> {$sub_menu['title']}</div>
+			</div>
+			<?php }else{ ?>
+			<ul style="display:block;">
+				<li <?php if($perm_url == $sub_menu['route']){ ?>class="active"<?php } ?> data-class="active">
+				<a href="{:U($sub_menu['route'])}" style="display:block;cursor: pointer;font-size: 13px;color: #656161;">{$sub_menu['title']}</a>
+				</li>
+			</ul>
+			<?php } ?>
+
+			<?php if( !empty($sub_menu['items']) ){ ?>
+			<ul style="display: block;">
+				<?php foreach($sub_menu['items'] as $third_sub_menu){ ?>
+				<li class="" data-class="active">
+					<a href="{:U($third_sub_menu['route'])}" style="display:block;cursor: pointer;"><cite style="font-size:12px;padding-left: 10px;" >{$third_sub_menu['title']}</cite></a>
+				</li>
+				<?php } ?>
+			</ul>
+			<?php } ?>
+
+			<?php } ?>
+
+		</div>
+	</div>
+</div>

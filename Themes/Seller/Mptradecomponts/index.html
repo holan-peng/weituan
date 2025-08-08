@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <?php $shoname_name = D('Home/Front')->get_config_by_name('shoname'); ?>
+  <title><?php echo $shoname; ?></title>
+  <link rel="shortcut icon" href="" />
+        
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+  <link rel="stylesheet" href="/layuiadmin/style/admin.css" media="all">
+ 
+<!-- 让IE8/9支持媒体查询，从而兼容栅格 -->
+<!--[if lt IE 9]>
+  <script src="https://cdn.staticfile.org/html5shiv/r29/html5.min.js"></script>
+  <script src="https://cdn.staticfile.org/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->  
+
+<link href="./resource/css/bootstrap.min.css?v=201903260001" rel="stylesheet">
+<link href="./resource/css/common.css?v=201903260001" rel="stylesheet">
+<script type="text/javascript">
+  window.sysinfo = {
+  <?php if (!empty($_W['uniacid']) ){ ?>'uniacid': '{$_W['uniacid']}',<?php } ?>
+  
+  <?php if( !empty($_W['acid'])  ){ ?>'acid': '{$_W['acid']}',<?php } ?>
+  
+  <?php if (!empty($_W['openid']) ) { ?>'openid': '{$_W['openid']}',<?php } ?>
+  
+  <?php if( !empty($_W['uid']) ) {  ?>'uid': '{$_W['uid']}',<?php } ?>
+  
+  'isfounder': <?php if (!empty($_W['isfounder']) ) { ?>1<?php  }else{  ?>0<?php } ?>,
+  
+  'siteroot': '{$_W['siteroot']}',
+    'siteurl': '{$_W['siteurl']}',
+    'attachurl': '{$_W['attachurl']}',
+    'attachurl_local': '{$_W['attachurl_local']}',
+    'attachurl_remote': '{$_W['attachurl_remote']}',
+    'module' : {'url' : '<?php if( defined('MODULE_URL') ) { ?>{MODULE_URL}<?php } ?>', 'name' : '<?php if (defined('IN_MODULE') ) { ?>{IN_MODULE}<?php } ?>'},
+    'cookie' : {'pre': ''},
+    'account' : {:json_encode($_W['account'])},
+  };
+</script>
+
+<script type="text/javascript" src="./resource/js/lib/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="./resource/js/lib/bootstrap.min.js"></script>
+<script type="text/javascript" src="./resource/js/app/util.js?v=201903260001"></script>
+<script type="text/javascript" src="./resource/js/app/common.min.js?v=201903260001"></script>
+<script type="text/javascript" src="./resource/js/require.js?v=201903260001"></script>
+<script type="text/javascript" src="./resource/js/lib/jquery.nice-select.js?v=201903260001"></script>
+<link rel="stylesheet" href="/layuiadmin/layui/css/layui.css" media="all">
+<link href="/static/css/snailfish.css" rel="stylesheet">
+  <link href="/static/css/szyV6.css" rel="stylesheet">
+</head>
+<body layadmin-themealias="default">
+<!-- 菜单组件 begin-->
+<include file="Public/componts_menu"/>
+<!-- 菜单组件end -->
+
+<div class="div-iframe">
+
+  <div class="layui-fluid">
+    <div class="layui-card">
+      <div class="layui-card layadmin-header" style="display:block;">
+        <div class="layui-breadcrumb" lay-filter="breadcrumb" style="visibility: visible;">
+          <a href="{:U('application/index')}">应用</a><span lay-separator="">/</span>
+          <a  href="{:U('mptradecomponts/index')}"><cite>交易组件</cite></a><span lay-separator="">/</span>
+          <a href="{:U('mptradecomponts/index')}"><cite>商品列表</cite></a>
+        </div>
+      </div>
+      <!--- 内容开始 -->
+      <div class="layui-card-body" style="padding:15px;">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="page-table-header">
+                <span class="pull-right">
+                  <a href="{:U('mptradecomponts/addGoods', array('ok' => 1))}" class="layui-btn layui-btn-sm"><i class="fa fa-plus"></i> 添加商品</a>
+                </span>
+            </div>
+
+            <table class="layui-table" lay-skin="line" lay-size="lg">
+              <thead>
+              <tr>
+                <th style="width:80px;">ID</th>
+                <th style="width: 100px;">&nbsp;</th>
+                <th style="width:300px;">商品名称</th>
+                <th style="width: 150px;">商品线上状态</th>
+                <th style="width:150px;">商品草稿状态</th>
+                <th style="width:150px;">创建时间</th>
+                <th style="">操作</th>
+              </tr>
+              </thead>
+              <tbody>
+              <?php foreach( $list as  $item  ){ ?>
+              <tr>
+
+                <td>
+                  {$item['out_product_id']}
+                </td>
+                <td>
+                  <img src="{$item['head_img'][0]}" style="width:72px;height:72px;padding:1px;border:1px solid #efefef;margin: 7px 0"  />
+                </td>
+                <td>
+                  {$item['title']}
+                </td>
+                <td>
+                  {$item['status_name']}
+                </td>
+                <td>
+                  {$item['edit_status_name']}
+                </td>
+                <td>
+                  {$item['create_time']}
+                </td>
+                <td style="overflow:visible;position:relative">
+
+                  <?php if( $item['edit_status'] == 2 ){  ?>
+                  <a class='layui-btn layui-btn-xs deldom' href="javascript:;" data-href="{:U('mptradecomponts/del_audit',array('out_product_id'=>$item['out_product_id']))}" data-confirm='确认要撤销审核吗?'>
+                    撤回商品审核
+                  </a>
+                  <?php } ?>
+
+                  <a class='layui-btn layui-btn-xs deldom' href="javascript:;" data-href="{:U('mptradecomponts/del',array('out_product_id'=>$item['out_product_id']))}" data-confirm='确认要删除吗?删除后不可恢复!'>
+                    删除商品
+                  </a>
+                  <a class='layui-btn layui-btn-xs ' href="{:U('mptradecomponts/update',array('goods_id'=>$item['out_product_id']))}">
+                    更新商品
+                  </a>
+
+                  <?php if( $item['status'] == 11 ){ ?>
+                  <a class='layui-btn layui-btn-xs deldom' href="javascript:;" data-href="{:U('mptradecomponts/listing',array('out_product_id'=>$item['out_product_id']))}" data-confirm='确认要上架吗?'>
+                    上架商品
+                  </a>
+                  <?php } ?>
+
+                  <?php if( in_array( $item['status'], [0,5] ) ){ ?>
+                  <a class='layui-btn layui-btn-xs deldom' href="javascript:;" data-href="{:U('mptradecomponts/delisting',array('out_product_id'=>$item['out_product_id']))}" data-confirm='确认要下架吗?'>
+                    下架商品
+                  </a>
+                  <?php } ?>
+
+                </td>
+              </tr>
+              <?php } ?>
+              </tbody>
+              <tfoot>
+              <tr>
+                <td colspan="7" style="text-align: right">
+                  {$pager}
+                </td>
+              </tr>
+              </tfoot>
+            </table>
+
+          </div>
+
+      </div>
+      <!--- 内容结束-->
+    </div>
+  </div>
+</div>
+
+<script src="/layuiadmin/layui/layui.js"></script>
+
+<script>
+  layui.config({
+    base: '/layuiadmin/' //静态资源所在路径
+  }).extend({
+    index: 'lib/index' //主入口模块
+  }).use('index');
+</script>
+
+<script>
+//由于模块都一次性加载，因此不用执行 layui.use() 来加载对应模块，直接使用即可：
+var layer = layui.layer;
+var $;
+
+layui.use(['jquery', 'layer','form'], function(){ 
+  $ = layui.$;
+  var form = layui.form;
+
+  $('.sub-nav').css('height',  $(window).height() + 'px');
+
+    $('.deldom').click(function(){
+        var s_url = $(this).attr('data-href');
+        layer.confirm($(this).attr('data-confirm'), function(index){
+
+            $.ajax({
+                url:s_url,
+                type:'post',
+                dataType:'json',
+                success:function(info){
+
+                    if(info.status == 0)
+                    {
+                        layer.msg(info.result.message,{icon: 1,time: 2000});
+                    }else if(info.status == 1){
+                        var go_url = location.href;
+                        if( info.result.hasOwnProperty("url") )
+                        {
+                            go_url = info.result.url;
+                        }
+
+                        layer.msg('操作成功',{time: 1000,
+                            end:function(){
+                                location.href = info.result.url;
+                            }
+                        });
+                    }
+                }
+            })
+
+        });
+    })
+
+})
+
+</script>  
+</body>
+</html>
+
+
